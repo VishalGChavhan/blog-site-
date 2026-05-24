@@ -1,0 +1,97 @@
+<%- include('partials/header') %>
+
+<div class="profile-page">
+  <div class="container">
+    <div class="profile-layout">
+
+      <aside class="profile-sidebar">
+        <div class="profile-card">
+          <div class="profile-avatar">
+            <% if (user.avatar) { %>
+              <img src="<%= user.avatar %>" alt="<%= user.username %>" />
+            <% } else { %>
+              <span class="avatar-initials"><%= user.username.charAt(0).toUpperCase() %></span>
+            <% } %>
+          </div>
+          <h2 class="profile-username">@<%= user.username %></h2>
+          <p class="profile-email"><%= user.email %></p>
+          <span class="profile-role role-<%= user.role %>"><%= user.role %></span>
+          <p class="profile-bio"><%= user.bio || 'No bio yet.' %></p>
+          <p class="profile-joined">Member since <%= new Date(user.createdAt).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) %></p>
+        </div>
+
+        <div class="profile-stats">
+          <div class="stat">
+            <span class="stat-value"><%= posts.length %></span>
+            <span class="stat-label">Posts</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value"><%= posts.filter(p => p.published).length %></span>
+            <span class="stat-label">Published</span>
+          </div>
+        </div>
+
+        <div class="profile-edit-section">
+          <h3>Edit Bio</h3>
+          <form action="/profile/update" method="POST" class="profile-form">
+            <div class="form-group">
+              <textarea
+                name="bio"
+                rows="4"
+                maxlength="300"
+                placeholder="Tell us about yourself..."
+              ><%= user.bio || '' %></textarea>
+              <small class="char-count">Max 300 characters</small>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Save Bio</button>
+          </form>
+        </div>
+      </aside>
+
+      <div class="profile-main">
+        <h2 class="section-title">My Posts</h2>
+        <% if (posts.length === 0) { %>
+          <div class="empty-state">
+            <p>You haven't written any posts yet.</p>
+            <% if (user.role === 'admin') { %>
+              <a href="/admin/posts/new" class="btn btn-primary">Write your first post</a>
+            <% } %>
+          </div>
+        <% } else { %>
+          <div class="profile-posts-list">
+            <% posts.forEach(post => { %>
+              <div class="profile-post-item">
+                <div class="profile-post-info">
+                  <h3>
+                    <% if (post.published) { %>
+                      <a href="/post/<%= post.slug %>"><%= post.title %></a>
+                    <% } else { %>
+                      <span class="draft-title"><%= post.title %></span>
+                    <% } %>
+                  </h3>
+                  <div class="profile-post-meta">
+                    <time><%= new Date(post.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) %></time>
+                    <span>·</span>
+                    <span><%= post.readTime %> min read</span>
+                    <span>·</span>
+                    <span class="status-badge status-<%= post.published ? 'published' : 'draft' %>">
+                      <%= post.published ? 'Published' : 'Draft' %>
+                    </span>
+                  </div>
+                </div>
+                <% if (currentUser && currentUser.role === 'admin') { %>
+                  <div class="profile-post-actions">
+                    <a href="/admin/posts/<%= post._id %>/edit" class="btn btn-ghost btn-xs">Edit</a>
+                  </div>
+                <% } %>
+              </div>
+            <% }) %>
+          </div>
+        <% } %>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

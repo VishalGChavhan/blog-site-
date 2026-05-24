@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> | The Blog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-brand">✦ The Blog</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/" class="<%= typeof currentPath !== 'undefined' && currentPath === '/' ? 'active' : '' %>">Home</a></li>
+        <li><a href="/about">About</a></li>
+        <% if (currentUser) { %>
+          <% if (currentUser.role === 'admin') { %>
+            <li><a href="/admin">Dashboard</a></li>
+          <% } %>
+          <li><a href="/profile">Profile</a></li>
+          <li>
+            <form action="/auth/logout" method="POST" style="display:inline">
+              <button type="submit" class="btn-link">Sign Out</button>
+            </form>
+          </li>
+        <% } else { %>
+          <li><a href="/auth/login">Sign In</a></li>
+          <li><a href="/auth/register" class="btn-nav">Get Started</a></li>
+        <% } %>
+      </ul>
+    </div>
+  </nav>
+
+  <% if (success) { %>
+    <div class="flash flash-success">
+      <span><%= success %></span>
+      <button class="flash-close" onclick="this.parentElement.remove()">×</button>
+    </div>
+  <% } %>
+  <% if (error) { %>
+    <div class="flash flash-error">
+      <span><%= error %></span>
+      <button class="flash-close" onclick="this.parentElement.remove()">×</button>
+    </div>
+  <% } %>
+
+  <main class="main-content">

@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: personal-blog
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node app.js
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false   # Set manually in Render dashboard — never commit this value
+      - key: SESSION_SECRET
+        generateValue: true  # Render auto-generates a secure random value

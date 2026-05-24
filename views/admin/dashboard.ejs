@@ -1,0 +1,94 @@
+<%- include('../partials/header') %>
+
+<div class="admin-page">
+  <div class="admin-container">
+    <div class="admin-header">
+      <div>
+        <h1>Dashboard</h1>
+        <p>Manage your blog content</p>
+      </div>
+      <a href="/admin/posts/new" class="btn btn-primary">+ New Post</a>
+    </div>
+
+    <div class="admin-stats">
+      <div class="admin-stat-card">
+        <span class="admin-stat-value"><%= posts.length %></span>
+        <span class="admin-stat-label">Total Posts</span>
+      </div>
+      <div class="admin-stat-card">
+        <span class="admin-stat-value"><%= publishedCount %></span>
+        <span class="admin-stat-label">Published</span>
+      </div>
+      <div class="admin-stat-card">
+        <span class="admin-stat-value"><%= draftCount %></span>
+        <span class="admin-stat-label">Drafts</span>
+      </div>
+      <div class="admin-stat-card">
+        <span class="admin-stat-value"><%= userCount %></span>
+        <span class="admin-stat-label">Users</span>
+      </div>
+    </div>
+
+    <div class="admin-table-wrapper">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Tags</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (posts.length === 0) { %>
+            <tr>
+              <td colspan="6" class="admin-table__empty">No posts yet. <a href="/admin/posts/new">Create your first post</a>.</td>
+            </tr>
+          <% } %>
+          <% posts.forEach(post => { %>
+            <tr>
+              <td class="admin-table__title">
+                <% if (post.published) { %>
+                  <a href="/post/<%= post.slug %>" target="_blank"><%= post.title %></a>
+                <% } else { %>
+                  <span><%= post.title %></span>
+                <% } %>
+              </td>
+              <td><%= post.author ? post.author.username : '—' %></td>
+              <td>
+                <% if (post.tags && post.tags.length > 0) { %>
+                  <% post.tags.slice(0, 2).forEach(t => { %>
+                    <span class="tag tag--sm">#<%= t %></span>
+                  <% }) %>
+                <% } else { %>
+                  <span class="text-muted">—</span>
+                <% } %>
+              </td>
+              <td>
+                <span class="status-badge status-<%= post.published ? 'published' : 'draft' %>">
+                  <%= post.published ? 'Published' : 'Draft' %>
+                </span>
+              </td>
+              <td class="text-muted"><%= new Date(post.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) %></td>
+              <td class="admin-table__actions">
+                <a href="/admin/posts/<%= post._id %>/edit" class="btn btn-ghost btn-xs">Edit</a>
+                <form action="/admin/posts/<%= post._id %>/toggle" method="POST" style="display:inline">
+                  <button type="submit" class="btn btn-ghost btn-xs">
+                    <%= post.published ? 'Unpublish' : 'Publish' %>
+                  </button>
+                </form>
+                <form action="/admin/posts/<%= post._id %>?_method=DELETE" method="POST" style="display:inline" onsubmit="return confirm('Delete this post? This cannot be undone.')">
+                  <button type="submit" class="btn btn-danger btn-xs">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

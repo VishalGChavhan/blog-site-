@@ -1,0 +1,26 @@
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="/" class="nav-brand">✦ The Blog</a>
+        <p>A place for ideas, stories, and knowledge.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <% if (currentUser) { %>
+          <a href="/profile">Profile</a>
+        <% } else { %>
+          <a href="/auth/login">Sign In</a>
+        <% } %>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <%= new Date().getFullYear() %> The Blog. Built with Node.js &amp; Express.</p>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

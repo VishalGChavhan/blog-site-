@@ -1,0 +1,72 @@
+<%- include('partials/header') %>
+
+<article class="post-full">
+  <header class="post-full__header">
+    <div class="container container--narrow">
+      <% if (post.tags && post.tags.length > 0) { %>
+        <div class="post-full__tags">
+          <% post.tags.forEach(t => { %>
+            <a href="/?tag=<%= t %>" class="tag">#<%= t %></a>
+          <% }) %>
+        </div>
+      <% } %>
+      <h1 class="post-full__title"><%= post.title %></h1>
+      <div class="post-full__meta">
+        <div class="post-full__author">
+          <div class="author-avatar">
+            <% if (post.author.avatar) { %>
+              <img src="<%= post.author.avatar %>" alt="<%= post.author.username %>" />
+            <% } else { %>
+              <span><%= post.author.username.charAt(0).toUpperCase() %></span>
+            <% } %>
+          </div>
+          <div>
+            <strong><%= post.author.username %></strong>
+            <% if (post.author.bio) { %>
+              <p class="author-bio-small"><%= post.author.bio %></p>
+            <% } %>
+          </div>
+        </div>
+        <div class="post-full__info">
+          <time><%= new Date(post.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %></time>
+          <span>·</span>
+          <span><%= post.readTime %> min read</span>
+        </div>
+      </div>
+    </div>
+    <% if (post.coverImage) { %>
+      <div class="post-full__cover">
+        <img src="<%= post.coverImage %>" alt="<%= post.title %>" />
+      </div>
+    <% } %>
+  </header>
+
+  <div class="post-full__content container container--narrow">
+    <%- post.content %>
+  </div>
+
+  <% if (currentUser && currentUser.role === 'admin') { %>
+    <div class="post-full__admin-bar container container--narrow">
+      <a href="/admin/posts/<%= post._id %>/edit" class="btn btn-secondary btn-sm">Edit Post</a>
+    </div>
+  <% } %>
+</article>
+
+<% if (related && related.length > 0) { %>
+  <section class="related-posts">
+    <div class="container">
+      <h2 class="section-title">Related Posts</h2>
+      <div class="related-grid">
+        <% related.forEach(r => { %>
+          <article class="related-card">
+            <h3><a href="/post/<%= r.slug %>"><%= r.title %></a></h3>
+            <p><%= r.excerpt ? r.excerpt.substring(0, 120) + '...' : '' %></p>
+            <time><%= new Date(r.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) %></time>
+          </article>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+<% } %>
+
+<%- include('partials/footer') %>

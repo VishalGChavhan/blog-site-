@@ -1,0 +1,14 @@
+<%- include('partials/header') %>
+
+<div class="error-page">
+  <div class="container container--narrow">
+    <div class="error-content">
+      <span class="error-code">500</span>
+      <h1>Something went wrong</h1>
+      <p><%= message || 'An unexpected error occurred.' %></p>
+      <a href="/" class="btn btn-primary">Back to Home</a>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
